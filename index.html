@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Krystian Mączeński: cybersecurity, IoT and AI automation</title>
+<meta name="description" content="Portfolio of Krystian Mączeński, an electronics specialist and cybersecurity master's student working on IoT security and AI automation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#2233b8;--deep:#141f73;--ink:#10173f;--soft:#525a82;--line:#cfd5ec;--paper:#fff;--tint:#eef1fc;--yellow:#ffd23f;--red:#c4203b}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:400 1.0625rem/1.6 "Schibsted Grotesk",system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+main :focus-visible{outline-color:var(--blue)}
+header{background:var(--blue);color:#fff}
+nav{display:flex;flex-wrap:wrap;gap:8px 28px;padding:22px 0;align-items:baseline}
+nav strong{margin-right:auto;font-weight:700}
+nav a{text-decoration:none}nav a:hover{text-decoration:underline}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;padding:56px 0 80px;align-items:center}
+h1{font-size:clamp(2.2rem,4.9vw,3.7rem);line-height:1.04;letter-spacing:-.03em;font-weight:800;margin:0 0 22px;text-wrap:balance}
+.hero p{max-width:46ch;margin:0;font-size:1.15rem}
+.demo{background:var(--deep);border-radius:4px;padding:24px}
+.demo h2{font-size:1.15rem;line-height:1.3;margin:0 0 6px;font-weight:700}
+.demo p{font-size:1rem;margin:0 0 16px}
+.log{list-style:none;margin:0 0 16px;padding:0;height:164px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;border-block:1px solid #4c59b8;font-variant-numeric:tabular-nums}
+.log li{display:flex;justify-content:space-between;gap:12px;font-size:.95rem;line-height:32px;white-space:nowrap}
+.log li span:last-child{color:#c9d0ff}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+button{font:inherit;font-weight:700;border:0;border-radius:4px;padding:11px 16px;cursor:pointer;background:var(--yellow);color:var(--ink);min-height:46px}
+button.alt{background:none;color:#fff;box-shadow:inset 0 0 0 2px #8893e6}
+.meters{display:grid;gap:10px;margin:0 0 18px}
+.meter div{display:flex;justify-content:space-between;font-size:.95rem;font-variant-numeric:tabular-nums}
+.bar{display:block;height:8px;background:#36429f;margin-top:4px}
+.bar i{display:block;height:100%;width:0;background:#aab4ff}
+.hit .bar i{background:var(--yellow)}.hit div{color:var(--yellow);font-weight:700}
+.verdict{min-height:3.2em;margin:16px 0 0!important}
+section{padding:84px 0 0}
+h2.big{font-size:clamp(1.8rem,3.4vw,2.6rem);line-height:1.1;letter-spacing:-.025em;font-weight:800;margin:0 0 14px;text-wrap:balance}
+.lead{max-width:62ch;color:var(--soft);margin:0 0 36px}
+.work{border-top:1px solid var(--line);padding:30px 0;display:grid;grid-template-columns:300px 1fr;gap:12px 48px}
+.work h3{font-size:1.4rem;line-height:1.2;margin:0;font-weight:700}
+.work .with{color:var(--soft);font-size:.98rem;margin:8px 0 0}
+.work p{margin:0 0 12px;max-width:64ch}.work p:last-child{margin:0}
+.work a{color:var(--blue);font-weight:700}
+.agents{background:var(--tint);margin-top:96px;padding:72px 0}
+.agents ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);counter-reset:s}
+.agents li{counter-increment:s;padding:20px 16px 0 0;border-top:4px solid var(--blue)}
+.agents li::before{content:counter(s);font-weight:800;font-size:1.5rem;color:var(--blue);display:block;line-height:1.2}
+.agents b{display:block;margin:4px 0}
+.agents li span{font-size:.96rem;line-height:1.45;display:block}
+.agents .lead{color:var(--ink)}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:32px}
+.cols h3{font-size:1.15rem;margin:0 0 8px}.cols ul{margin:0;padding:0;list-style:none}.cols li{padding:7px 0;border-top:1px solid var(--line)}
+footer{background:var(--blue);color:#fff;margin-top:96px;padding:56px 0}
+footer h2{margin:0 0 8px;font-size:1.8rem;letter-spacing:-.02em}
+footer p{margin:0;max-width:60ch}
+@media(max-width:900px){.hero{grid-template-columns:1fr;gap:36px;padding:32px 0 56px}.work{grid-template-columns:1fr}.agents ol{grid-template-columns:1fr 1fr;gap:28px 0}.cols{grid-template-columns:1fr;gap:28px}section{padding-top:64px}}
+@media(max-width:480px){.agents ol{grid-template-columns:1fr}nav strong{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+<nav aria-label="Main"><strong>Krystian Mączeński</strong><a href="#work">Projects</a><a href="#agents">AI agents</a><a href="#skills">Skills</a><a href="https://github.com/IsianOoo">GitHub</a></nav>
+<div class="hero">
+<div>
+<h1>I want connected devices to be harder to break into.</h1>
+<p>I work in electronics and study cybersecurity. I'm building towards secure IoT and AI automation for companies, one working project at a time.</p>
+</div>
+<div class="demo">
+<h2>Try to break in</h2>
+<p>These are the detection rules from my SSH honeypot. Nothing leaves this page.</p>
+<ul class="log" id="log" aria-label="Login attempts"><li><span>Waiting for the first login attempt</span></li></ul>
+<div class="meters">
+<div class="meter" id="m1"><div><span>Attempts in 5 minutes</span><span id="t1">0 of 10</span></div><span class="bar"><i></i></span></div>
+<div class="meter" id="m2"><div><span>Different usernames</span><span id="t2">0 of 8</span></div><span class="bar"><i></i></span></div>
+</div>
+<div class="row"><button id="same">Guess root's password</button><button id="next" class="alt">Try another username</button><button id="reset" class="alt">Start over</button></div>
+<p class="verdict" id="verdict" role="status">No alert yet. Every login is refused and recorded.</p>
+</div>
+</div>
+</div>
+</header>
+<main>
+<section id="work"><div class="wrap">
+<h2 class="big">Projects</h2>
+<p class="lead">Some are university work, some I started on my own. Each one taught me something I use in the next.</p>
+
+<article class="work"><div><h3>SSH honeypot and analyzer</h3><p class="with">Python, Paramiko, pandas</p></div><div>
+<p>A fake SSH server that refuses every login and records who tried what. A second program reads the log and raises alerts for brute force, credential spraying and distributed scans.</p>
+<!--HONEYPOT_LINK--></div></article>
+
+<article class="work"><div><h3>Pocket Heist</h3><p class="with">Godot, GDScript, Claude Code</p></div><div>
+<p>A mobile game about a raccoon robbing a museum at night, still in development. I design it and direct a team of AI agents that plan, write, test and review the code.</p>
+<p><a href="#agents">How the agents work together</a></p></div></article>
+
+<article class="work"><div><h3>Machine learning labs</h3><p class="with">Python, NumPy, TensorFlow, Keras</p></div><div>
+<p>From a perceptron and backpropagation written by hand to convolutional networks, air pollution forecasting with LSTM and GRU, and a GAN that draws cats.</p>
+<p><a href="https://github.com/IsianOoo/Zadania-AI-studia">Machine learning labs on GitHub</a></p></div></article>
+
+<article class="work"><div><h3>Exchange rate robot</h3><p class="with">Wizlink Designer, RPA</p></div><div>
+<p>A university automation project: a software robot that collects exchange rates from the National Bank of Poland, so nobody has to copy them by hand.</p></div></article>
+
+<article class="work"><div><h3>HrNew</h3><p class="with">C#, ASP.NET Core, Entity Framework Core</p></div><div>
+<p>A leave management app split into independent layers, with a REST API, a web interface and JWT login.</p>
+<p><a href="https://github.com/IsianOoo/HrNew">HrNew on GitHub</a></p></div></article>
+
+<article class="work"><div><h3>forumPhoto</h3><p class="with">React, Express, MongoDB</p></div><div>
+<p>A community for photographers with galleries, competitions and courses, built by two people.</p>
+<p><a href="https://github.com/IsianOoo/forumPhoto">forumPhoto on GitHub</a></p></div></article>
+</div></section>
+
+<div class="agents" id="agents"><div class="wrap">
+<h2 class="big">How I get AI agents to do reliable work</h2>
+<p class="lead">One agent writing code on its own makes mistakes nobody catches. In Pocket Heist the work passes through separate roles, and a change counts as done only when an automatic check with more than 1,200 tests passes.</p>
+<ol>
+<li><b>Architect</b><span>Plans the change. I approve it before any code is written.</span></li>
+<li><b>Tester</b><span>Writes the tests first.</span></li>
+<li><b>Programmer</b><span>Writes the code that makes them pass.</span></li>
+<li><b>Reviewer</b><span>Reads the code for bugs and bad habits.</span></li>
+<li><b>Security</b><span>Looks for holes and leaked secrets.</span></li>
+<li><b>Verifier</b><span>Checks the result against the plan.</span></li>
+</ol>
+</div></div>
+
+<section id="skills"><div class="wrap">
+<h2 class="big">What I bring</h2>
+<div class="cols">
+<div><h3>From work</h3><ul><li>Testing electronic products and writing reports</li><li>Programming LED drivers</li><li>Electrical schematics</li><li>Technical advice for customers</li></ul></div>
+<div><h3>From projects</h3><ul><li>C#, JavaScript, TypeScript, React, Node.js</li><li>Machine learning with Keras</li><li>Directing AI coding agents</li><li>Git and Linux</li></ul></div>
+<div><h3>Learning now</h3><ul><li>Python for blue team work</li><li>ESP32 firmware</li><li>Networking, through CCNP Enterprise coursework</li><li>Master's degree in enterprise cybersecurity, WSEI Kraków</li></ul></div>
+</div></div></section>
+</main>
+<footer><div class="wrap"><h2>Get in touch</h2><p>You'll find me on GitHub as <a href="https://github.com/IsianOoo">IsianOoo</a>. I'm based near Kraków, Poland.</p></div></footer>
+<script>
+const names=["admin","test","oracle","pi","ubnt","guest","postgres","git","support","ftp"];
+const el=id=>document.getElementById(id);let hits=[],i=0;
+function show(){
+  const now=Date.now(),recent=hits.filter(h=>now-h.t<=300000).length,users=new Set(hits.map(h=>h.u)).size;
+  const set=(m,t,n,max)=>{el(t).textContent=n+" of "+max;el(m).querySelector("i").style.width=Math.min(100,n/max*100)+"%";el(m).classList.toggle("hit",n>=max)};
+  set("m1","t1",recent,10);set("m2","t2",users,8);
+  const a=[];if(recent>=10)a.push("Brute force: "+recent+" attempts from one address in 5 minutes.");if(users>=8)a.push("Credential spraying: "+users+" usernames tried from one address.");
+  el("verdict").textContent=a.length?a.join(" "):"No alert yet. Every login is refused and recorded.";
+  const log=el("log");log.textContent="";
+  if(!hits.length){const li=document.createElement("li");li.textContent="Waiting for the first login attempt";log.append(li)}
+  hits.slice(-5).forEach(h=>{const li=document.createElement("li"),x=document.createElement("span"),y=document.createElement("span");x.textContent=new Date(h.t).toLocaleTimeString("en-GB")+"  "+h.u;y.textContent="refused";li.append(x,y);log.append(li)});
+}
+function add(u){hits.push({u,t:Date.now()});show()}
+el("same").onclick=()=>add("root");
+el("next").onclick=()=>add(names[i++%names.length]);
+el("reset").onclick=()=>{hits=[];i=0;show()};
+</script>
+</body>
+</html>
