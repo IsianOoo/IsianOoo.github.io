@@ -3,110 +3,97 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Krystian Mączeński: cybersecurity, IoT and AI automation</title>
-<meta name="description" content="Portfolio of Krystian Mączeński, an electronics specialist and cybersecurity master's student working on IoT security and AI automation.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<title>Krystian Mączeński: LED lighting, device security and AI automation</title>
+<meta name="description" content="Krystian Mączeński tests LED lighting and studies cybersecurity. Projects in device security, AI automation and machine learning.">
 <style>
-:root{--blue:#2233b8;--deep:#111a63;--mid:#3d50e0;--ink:#10173f;--soft:#525a82;--line:#cfd5ec;--paper:#fff;--tint:#eef1fc;--yellow:#ffd23f;--coral:#ff6b6b;--mint:#6ff0c2;--pale:#c9d0ff}
+@font-face{font-family:Overpass;src:url(fonts/overpass-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Overpass;src:url(fonts/overpass-latin-ext-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0100-02AF}
+:root{--wall:#17493c;--dim:#0b2a22;--ink:#0d1f1a;--soft:#4b5f57;--cable:#ff6a13;--rule:#cbd6d0;--lamp:#ffe2b8;--on:1}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font:400 1.0625rem/1.6 "Schibsted Grotesk",system-ui,sans-serif;color:var(--ink);background:var(--paper)}
-.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
-a{color:inherit;text-underline-offset:3px}
+body{margin:0;font:400 1.125rem/1.55 Overpass,system-ui,sans-serif;color:var(--ink);background:#fff}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:2px}
 svg{display:block;width:100%;height:auto}
-:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
-main :focus-visible{outline-color:var(--blue)}
+:focus-visible{outline:3px solid var(--cable);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
-/* ---------- hero ---------- */
-header{position:relative;overflow:hidden;background:var(--deep);color:#fff;isolation:isolate}
-.glow{position:absolute;inset:-20%;z-index:-2;background:
- radial-gradient(38% 46% at 70% 38%,#4259ff 0,transparent 100%),
- radial-gradient(34% 40% at 22% 78%,#2c3fd6 0,transparent 100%),
- radial-gradient(26% 30% at 40% 8%,#5a2fd0 0,transparent 100%);
- animation:drift 18s ease-in-out infinite alternate}
-.holes{position:absolute;inset:0;z-index:-1;background:radial-gradient(circle,#ffffff2e 1.3px,transparent 1.8px) 0 0/30px 30px;-webkit-mask:linear-gradient(100deg,transparent 25%,#000 75%);mask:linear-gradient(100deg,transparent 25%,#000 75%)}
-@keyframes drift{to{transform:translate(-7%,6%) scale(1.12) rotate(5deg)}}
-nav{display:flex;flex-wrap:wrap;gap:8px 28px;padding:24px 0;align-items:center}
-nav strong{margin-right:auto;font-weight:700}
-nav a{text-decoration:none}nav a:hover{text-decoration:underline}
-nav button{font:inherit;color:#fff;background:none;border:1.5px solid #8893e6;border-radius:99px;padding:5px 14px;cursor:pointer}
-.hero{display:grid;grid-template-columns:1fr 1.12fr;gap:24px;align-items:center;padding:12px 0 28px}
-h1{font-size:clamp(2.5rem,4.5vw,4rem);line-height:1;letter-spacing:-.035em;font-weight:800;margin:0 0 24px;text-wrap:balance}
-h1 span{display:block;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em}
-h1 i{display:block;font-style:normal;animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
-h1 span:nth-child(2) i{animation-delay:.1s}h1 span:nth-child(3) i{animation-delay:.2s}h1 span:nth-child(4) i{animation-delay:.3s}
-@keyframes rise{from{transform:translateY(105%)}}
-.hero p{max-width:44ch;margin:0;font-size:1.18rem;color:#e6e9ff}
+/* the wall: only the sign lights it */
+header{color:#fff;position:relative;overflow:hidden;background:var(--dim)}
+.pool{position:absolute;inset:0;opacity:var(--on);transition:opacity .25s;background:radial-gradient(62% 46% at 50% 27%,color-mix(in srgb,var(--lamp) 38%,var(--wall)) 0,var(--wall) 60%,var(--dim) 100%)}
+header .wrap{position:relative}
+nav{display:flex;flex-wrap:wrap;gap:6px 30px;padding:26px 0 0;align-items:baseline}
+nav a{text-decoration:none;font-weight:600}nav a:hover{text-decoration:underline}
+nav a:first-child{margin-right:auto}
+nav button{font:inherit;font-weight:600;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+#sign{margin:34px 0 0;overflow:visible}
+#sign path{fill:none;stroke-linejoin:miter;stroke-miterlimit:1.6}
+.side{stroke:#071c16;stroke-width:56}
+.back{stroke:#dfe6e1;stroke-width:54}
+.inside{stroke:#f4f7f4;stroke-width:44}
+.wire{stroke:var(--cable);stroke-width:5}
+.face{stroke:var(--lamp);stroke-width:44;opacity:calc(.32 + var(--on)*.68);transition:transform .6s cubic-bezier(.5,0,.2,1),opacity .3s;animation:cover .7s 1.75s ease-out backwards}
+@keyframes cover{from{opacity:0}}
+.halo{stroke:var(--lamp);stroke-width:60}
+.glow{filter:url(#blur);opacity:calc(var(--on)*.75);transition:opacity .25s;animation:cover .7s 1.75s ease-out backwards}
+.mod rect{fill:#24332d;stroke:none}
+.mod circle{fill:color-mix(in srgb,var(--lamp) 55%,#ffab1f);stroke:#e08a00;stroke-width:1;opacity:calc(.35 + var(--on)*.65);animation:light .25s calc(var(--k)*20ms + .2s) steps(1) backwards}
+@keyframes light{from{fill:#6f7d76}}
+.letter{animation:wave 11s calc(var(--l)*.16s + 4s) ease-in-out infinite}
+@keyframes wave{0%,9%,100%{opacity:1}4%{opacity:.62}}
+.open .face{transform:translateY(-330px);opacity:0}
+.open .glow{opacity:calc(var(--on)*.35)}
+.dip .face,.dip .glow{animation:dip .5s ease-in-out}
+@keyframes dip{40%{opacity:.18}}
+.feed{stroke:var(--cable);stroke-width:7;stroke-linecap:round}
 
-/* the device network */
-.trace{fill:none;stroke:#7f8dff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:100;animation:draw 1.3s ease-out both}
-@keyframes draw{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
-.pulse{fill:none;stroke:var(--mint);stroke-width:6;stroke-linecap:round;stroke-dasharray:5 200;stroke-dashoffset:6;animation:send 3.4s linear infinite}
-@keyframes send{0%{stroke-dashoffset:6}60%,100%{stroke-dashoffset:-101}}
-.attack{fill:none;stroke:var(--coral);stroke-width:9;stroke-linecap:round;stroke-dasharray:9 200;stroke-dashoffset:10;animation:strike .55s cubic-bezier(.5,0,1,.6) forwards}
-@keyframes strike{to{stroke-dashoffset:-92}}
-.dev rect{fill:#1b278c;stroke:#97a3ff;stroke-width:2.5}
-.dev .ic{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-.dev{transform-box:fill-box;transform-origin:center;animation:pop .6s cubic-bezier(.3,1.6,.5,1) both}
-@keyframes pop{from{transform:scale(0)}}
-.led{fill:var(--mint);animation:blink 1.6s steps(1) infinite}
-@keyframes blink{50%{fill:#33409f}}
-.bulb{fill:var(--yellow);animation:lamp 4s ease-in-out infinite}
-@keyframes lamp{50%{fill-opacity:.15}}
-.wave{fill:none;stroke:var(--mint);stroke-width:3;stroke-linecap:round;animation:wave 2s infinite}
-.wave+.wave{animation-delay:.35s}
-@keyframes wave{0%,100%{opacity:.15}40%{opacity:1}}
-.needle{transform-origin:110px 440px;animation:needle 6s ease-in-out infinite}
-@keyframes needle{0%,100%{transform:rotate(-50deg)}50%{transform:rotate(45deg)}}
-.shield{fill:#4c62ff26;stroke:#aab5ff;stroke-width:3;stroke-dasharray:14 12;transform-origin:330px 280px;animation:turn 40s linear infinite}
-@keyframes turn{to{transform:rotate(360deg)}}
-.halo{fill:none;stroke:#aab5ff;stroke-width:2;transform-origin:330px 280px;animation:halo 4s ease-out infinite}
-@keyframes halo{from{transform:scale(.95);opacity:.8}to{transform:scale(1.55);opacity:0}}
-.chip{fill:var(--yellow)}.pin{stroke:var(--yellow);stroke-width:6;stroke-linecap:round}
-.spark{fill:none;stroke:var(--coral);stroke-width:6;stroke-linecap:round;animation:spark .55s ease-out forwards}
-@keyframes spark{from{opacity:1;stroke-dasharray:4 60}to{opacity:0;stroke-dasharray:44 60;stroke-dashoffset:-22}}
-.alarm .shield{stroke:var(--yellow);stroke-width:6;fill:#ffd23f2b;stroke-dasharray:none}
-.alarm .halo{stroke:var(--yellow);animation-duration:1.3s}
-
-/* attack console */
-.demo{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:36px;border-top:1.5px solid #6070e8;padding:28px 0 40px;align-items:start}
-.demo h2{font-size:1.35rem;line-height:1.25;margin:0 0 4px;font-weight:700}
-.demo p{margin:0 0 16px;color:#e6e9ff;max-width:44ch}
+.under{display:grid;grid-template-columns:1.25fr 1fr;gap:64px;align-items:start;padding:56px 0 64px}
+.intro{font-size:clamp(1.7rem,3.1vw,2.6rem);line-height:1.16;letter-spacing:-.02em;font-weight:750;margin:0;text-wrap:pretty}
+/* the driver: a grey aluminium box the cable plugs into */
+.driver{background:#c9d2cd;color:var(--ink);padding:22px 26px 24px;position:relative;box-shadow:0 0 0 1px #8c9a93,0 6px 0 #7d8b84}
+.driver::before,.driver::after{content:"";position:absolute;top:50%;width:18px;height:46px;margin-top:-23px;background:#a9b6af;box-shadow:0 0 0 1px #8c9a93}
+.driver::before{right:100%}.driver::after{left:100%}
+.driver label{display:grid;grid-template-columns:1fr auto;font-weight:700;margin-bottom:14px}
+.driver output{font-variant-numeric:tabular-nums;font-weight:500}
+.driver input{grid-column:1/-1;width:100%;accent-color:var(--cable);height:28px;margin:0;cursor:pointer}
+.btn{font:inherit;font-weight:750;border:0;padding:12px 18px 10px;min-height:48px;cursor:pointer;background:var(--cable);color:var(--ink)}
+.btn:active{transform:translateY(2px)}
+.btn.plain{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
 .row{display:flex;flex-wrap:wrap;gap:10px}
-.demo button{font:inherit;font-weight:700;border:0;border-radius:6px;padding:11px 16px;cursor:pointer;background:var(--yellow);color:var(--ink);min-height:46px;transition:transform .12s}
-.demo button:active{transform:scale(.96)}
-.demo button.alt{background:none;color:#fff;box-shadow:inset 0 0 0 2px #97a3ff}
-.meters{display:grid;gap:14px}
-.meter div{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums}
-.bar{display:block;height:10px;background:#ffffff2b;border-radius:9px;margin-top:6px;overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:var(--pale);border-radius:9px;transition:width .35s cubic-bezier(.3,1.4,.5,1)}
-.hit .bar i{background:var(--yellow)}.hit div{color:var(--yellow);font-weight:700}
-.demo .verdict{margin:14px 0 0;min-height:3.2em}
-.log{list-style:none;margin:0;padding:0;height:165px;overflow:hidden;font-variant-numeric:tabular-nums}
-.log li{display:flex;justify-content:space-between;gap:12px;line-height:32px;border-bottom:1px solid #ffffff24;white-space:nowrap}
-.log li:first-child{animation:slip .3s ease-out}
-@keyframes slip{from{transform:translateY(-100%);opacity:0}}
-.log span:last-child{color:#ffb3b3}
 
-/* ---------- projects ---------- */
-section{padding:96px 0 0}
-h2.big{font-size:clamp(2rem,4vw,3.1rem);line-height:1.05;letter-spacing:-.03em;font-weight:800;margin:0 0 14px;text-wrap:balance}
-.lead{max-width:60ch;color:var(--soft);margin:0 0 48px;font-size:1.12rem}
-.work{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center;margin-bottom:64px}
-.work:nth-of-type(even) .art{order:2}
-.work h3{font-size:clamp(1.5rem,2.6vw,2rem);line-height:1.12;letter-spacing:-.02em;margin:0 0 6px;font-weight:800}
-.work .with{color:var(--soft);margin:0 0 14px}
-.work p{margin:0 0 14px;max-width:52ch}
-.work a{color:var(--blue);font-weight:700}
-.art{border-radius:10px;overflow:hidden}
-.art text{font:500 17px "Schibsted Grotesk",sans-serif}
+/* attack */
+.attack{border-top:7px solid var(--cable);display:grid;grid-template-columns:1.25fr 1fr;gap:28px 64px;padding:40px 0 64px}
+.attack h2{font-size:clamp(1.7rem,3.1vw,2.6rem);line-height:1.1;letter-spacing:-.02em;margin:0 0 10px;font-weight:800;text-wrap:balance}
+.attack p{margin:0 0 20px;max-width:52ch}
+.meter{margin-bottom:18px}
+.meter div{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums;margin-bottom:6px}
+.cells{display:flex;gap:5px}
+.cells i{flex:1;height:18px;background:#ffffff26}
+.cells i.x{background:#fff}.hit .cells i.x{background:var(--cable)}.hit div{font-weight:750}
+.log{list-style:none;margin:0;padding:0;font-variant-numeric:tabular-nums;height:136px;overflow:hidden}
+.log li{display:flex;justify-content:space-between;line-height:34px;white-space:nowrap}
+.verdict{font-weight:700;min-height:3.1em;margin:22px 0 0!important}
+
+/* projects hang on the same cable */
+h2.big{font-size:clamp(2.2rem,5.2vw,4.2rem);line-height:.98;letter-spacing:-.035em;font-weight:850;margin:0 0 18px;text-wrap:balance}
+.lead{max-width:56ch;color:var(--soft);margin:0;font-size:1.2rem}
+.run{position:relative;padding:96px 0 40px 96px}
+.run::before{content:"";position:absolute;left:28px;top:0;bottom:0;width:7px;background:var(--cable)}
+.work{position:relative;display:grid;grid-template-columns:5fr 7fr;gap:52px;padding:84px 0 0;align-items:start}
+.work::before{content:"";position:absolute;left:-96px;top:88px;width:63px;height:30px;background:radial-gradient(circle at 25% 50%,var(--eye) 6px,transparent 6.8px),radial-gradient(circle at 50% 50%,var(--eye) 6px,transparent 6.8px),radial-gradient(circle at 75% 50%,var(--eye) 6px,transparent 6.8px),#fff;box-shadow:0 0 0 2px var(--ink);--eye:#ffb648;transition:box-shadow .5s .2s}
+.work.away::before{--eye:#a9b6af}
+.work:not(.away)::before{box-shadow:0 0 0 2px var(--ink),0 0 26px 10px #ffb64899}
+.work h3{font-size:clamp(1.7rem,2.9vw,2.4rem);line-height:1.05;letter-spacing:-.025em;margin:0 0 8px;font-weight:800;text-wrap:balance}
+.with{color:var(--soft);margin:0 0 18px}
+.say p{margin:0 0 14px}
+.say a{font-weight:750;text-decoration-color:var(--cable)}
+.art{overflow:hidden}
+.art text{font:600 17px Overpass,sans-serif}
 /* honeypot: names stream in, the counter fills */
 .stream{animation:stream 12s linear infinite}
 @keyframes stream{to{transform:translateY(-320px)}}
 .fill{transform-box:fill-box;transform-origin:left;animation:fillup 6s ease-in infinite}
-@keyframes fillup{from{transform:scaleX(0);fill:#aab4ff}79%{fill:#aab4ff}80%,95%{transform:scaleX(1);fill:var(--yellow)}100%{transform:scaleX(1);fill:var(--yellow);opacity:0}}
+@keyframes fillup{from{transform:scaleX(0);fill:#7fa396}79%{fill:#7fa396}80%,95%{transform:scaleX(1);fill:#ff6a13}100%{transform:scaleX(1);fill:#ff6a13;opacity:0}}
 /* heist: the guard patrols, the thief moves behind his back */
 .guard{animation:patrol 9s ease-in-out infinite}
 @keyframes patrol{0%,4%{transform:translate(120px,95px)}44%,50%{transform:translate(430px,95px)}94%,100%{transform:translate(120px,95px)}}
@@ -132,157 +119,144 @@ h2.big{font-size:clamp(2rem,4vw,3.1rem);line-height:1.05;letter-spacing:-.03em;f
 .p2{animation-delay:-3s}.p3{animation-delay:-6s}
 @keyframes deal{0%,26%{transform:rotate(0)}33%,59%{transform:rotate(24deg)}66%,92%{transform:rotate(-24deg)}100%{transform:rotate(0)}}
 
-/* ---------- agents ---------- */
-.agents{background:var(--deep);color:#fff;margin-top:56px;padding:96px 0;position:relative;overflow:hidden}
-.agents .lead{color:#dfe3ff}
-.line{position:relative;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:0 20px}
-.line::before,.line::after{content:"";position:absolute;left:0;top:27px;height:4px;border-radius:4px}
-.line::before{right:0;background:#33409f}
-.line::after{width:100%;background:var(--mint);transform-origin:left;animation:progress 12s linear infinite}
-@keyframes progress{0%{transform:scaleX(0)}88%{transform:scaleX(1);opacity:1}96%,100%{transform:scaleX(1);opacity:0}}
-.line li{position:relative}
-.node{position:relative;z-index:1;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:#1f2c99;border:3px solid #6c7bf0;margin-bottom:18px;animation:reach 12s linear infinite;animation-delay:calc(var(--n)*1.76s - 12s)}
-@keyframes reach{0%{background:#1f2c99;border-color:#6c7bf0;transform:scale(1)}1%{background:var(--mint);border-color:var(--mint);color:var(--deep);transform:scale(1.22)}9%{background:var(--mint);border-color:var(--mint);color:var(--deep);transform:scale(1)}14%,100%{background:#1f2c99;border-color:#6c7bf0;color:#fff}}
-.node svg{width:28px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.line b{display:block;font-size:1.2rem;margin-bottom:4px}
-.line li>span:last-child{line-height:1.5;display:block;color:#dfe3ff}
 
-.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:48px;margin-top:36px}
-.cols h3{font-size:1.3rem;margin:0 0 10px}.cols ul{margin:0;padding:0;list-style:none}.cols li{padding:10px 0;border-top:1px solid var(--line)}
-footer{background:var(--blue);color:#fff;margin-top:104px;padding:72px 0}
-footer h2{margin:0 0 10px;font-size:clamp(2rem,4vw,3.1rem);letter-spacing:-.03em;line-height:1.05}
-footer p{margin:0;font-size:1.12rem}
+/* agents: six modules on one strip */
+.agents{background:var(--cable);color:var(--ink);margin-top:88px;padding:88px 0 96px}
+.agents .lead{color:var(--ink);margin-bottom:64px}
+.strip{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);position:relative}
+.strip::before{content:"";position:absolute;left:0;right:0;top:21px;height:8px;background:var(--ink)}
+.strip li{padding-right:18px;position:relative}
+.strip .mod{display:flex;gap:9px;align-items:center;justify-content:center;width:104px;height:50px;background:#fff;box-shadow:0 0 0 2.5px var(--ink);margin-bottom:22px}
+.strip .mod i{width:20px;height:20px;border-radius:50%;background:#c9d2cd;box-shadow:inset 0 0 0 2px var(--ink);animation:duty 12s calc(var(--n)*2s) steps(1) infinite}
+@keyframes duty{0%{background:#ffd23f}16.6%,100%{background:#c9d2cd}}
+.strip b{display:block;font-size:1.3rem;font-weight:800;letter-spacing:-.01em}
+.strip li>span:last-child{line-height:1.4;display:block}
 
-@media(max-width:940px){.hero,.work{grid-template-columns:1fr;gap:28px}.work:nth-of-type(even) .art{order:0}.demo{grid-template-columns:1fr;gap:24px}.cols{grid-template-columns:1fr;gap:32px}section{padding-top:72px}
-.line{grid-template-columns:1fr;gap:26px}.line::before{left:27px;right:auto;top:0;bottom:0;width:4px;height:auto}.line::after{left:27px;width:4px;height:100%;top:0;transform-origin:top;animation-name:progressY}
-.line li{display:grid;grid-template-columns:58px 1fr;column-gap:18px}.node{grid-row:span 2;margin:0}}
-@keyframes progressY{0%{transform:scaleY(0)}88%{transform:scaleY(1);opacity:1}96%,100%{transform:scaleY(1);opacity:0}}
-@media(max-width:520px){nav strong{width:100%}.wrap{padding:0 20px}}
-.still *,.still *::before,.still *::after{animation-play-state:paused!important}
+.skills{padding:96px 0 0}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:56px;margin-top:40px}
+.cols h3{font-size:1.4rem;margin:0 0 12px;font-weight:800}.cols ul{margin:0;padding:0;list-style:none}.cols li{padding:12px 0 10px;border-top:2px solid var(--rule)}
+footer{background:var(--dim);color:#fff;margin-top:104px;padding:80px 0}
+footer h2{margin-bottom:14px}footer p{margin:0;font-size:1.2rem}footer a{text-decoration-color:var(--cable)}
+
+@media(max-width:940px){.under,.attack,.work,.cols{grid-template-columns:1fr;gap:28px}.driver{margin:0 18px;order:-1}.under{padding-top:36px}.log{height:auto}.run{padding:72px 0 24px 56px}.run::before{left:10px}.work{padding-top:64px}.work::before{left:-56px;width:27px;height:56px;top:62px;background:radial-gradient(circle at 50% 22%,var(--eye) 5px,transparent 5.8px),radial-gradient(circle at 50% 50%,var(--eye) 5px,transparent 5.8px),radial-gradient(circle at 50% 78%,var(--eye) 5px,transparent 5.8px),#fff}
+.strip{grid-template-columns:1fr;gap:30px}.strip::before{left:21px;right:auto;top:0;bottom:20px;width:8px;height:auto}.strip li{display:grid;grid-template-columns:50px 1fr;column-gap:20px}.strip .mod{grid-row:span 2;width:50px;height:78px;flex-direction:column;gap:4px;margin:0}.strip .mod i{width:17px;height:17px}}
+@media(max-width:560px){.wrap{padding:0 20px}nav a:first-child{width:100%}}
+.still *,.still *::before{animation-play-state:paused!important}
 .away *{animation-play-state:paused}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.pulse{display:none}.guard{transform:translate(120px,95px)}.thief{transform:translate(200px,235px)}.fit{transform:rotate(-32deg)}.p2{transform:rotate(24deg)}.p3{transform:rotate(-24deg)}#pause{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{animation:none!important;transition:none!important}.guard{transform:translate(120px,95px)}.thief{transform:translate(200px,235px)}.fit{transform:rotate(-32deg)}.p2{transform:rotate(24deg)}.p3{transform:rotate(-24deg)}#pause{display:none}}
 </style>
 </head>
 <body>
-<header data-anim>
-<div class="glow"></div><div class="holes"></div>
+<header data-anim id="top">
+<div class="pool"></div>
 <div class="wrap">
-<nav aria-label="Main"><strong>Krystian Mączeński</strong><a href="#work">Projects</a><a href="#agents">AI agents</a><a href="#skills">Skills</a><a href="https://github.com/IsianOoo">GitHub</a><button id="pause" aria-pressed="false">Pause animations</button></nav>
-<div class="hero">
+<nav aria-label="Main"><a href="#top">Krystian Mączeński</a><a href="#work">Projects</a><a href="#agents">AI agents</a><a href="#skills">Skills</a><a href="https://github.com/IsianOoo">GitHub</a><button id="pause" aria-pressed="false">Pause animations</button></nav>
+<h1 class="sr">Krystian Mączeński</h1>
+<svg id="sign" aria-hidden="true"></svg>
+<div class="under">
+<p class="intro">I test LED lighting for a living. Now I'm learning to make connected devices harder to break into, and to hand repetitive work to AI.</p>
+<div class="driver">
+<label>Brightness <output id="ob">100%</output><input id="b" type="range" min="10" max="100" value="100"></label>
+<label>Colour temperature <output id="ok">3000 K</output><input id="k" type="range" min="2700" max="6500" step="100" value="3000"></label>
+<button class="btn" id="covers" aria-pressed="false">Take the covers off</button>
+</div>
+</div>
+<div class="attack">
+<div><h2>This sign is online. Try to switch it off.</h2><p>Every login is refused, and the rules from my SSH honeypot watch for a pattern. Nothing leaves this page.</p>
+<div class="row"><button class="btn" id="same">Guess root's password</button><button id="next" class="btn plain">Try another username</button><button id="reset" class="btn plain">Start over</button></div>
+<p class="verdict" id="verdict" role="status">No alert yet.</p></div>
 <div>
-<h1 aria-label="I want connected devices to be harder to break into."><span aria-hidden="true"><i>I want connected</i></span><span aria-hidden="true"><i>devices to be</i></span><span aria-hidden="true"><i>harder to</i></span><span aria-hidden="true"><i>break into.</i></span></h1>
-<p>I work in electronics and study cybersecurity. I'm building towards secure IoT and AI automation for companies, one working project at a time.</p>
-</div>
-<svg id="net" viewBox="0 20 660 500" role="img" aria-label="A lamp, camera, lock, sensor and thermostat connected to a protected hub">
-<circle class="halo" cx="330" cy="280" r="112"/><circle class="shield" cx="330" cy="280" r="112"/>
-<g><path pathLength="100" class="trace" d="M110 120H200L300 220V245"/><path pathLength="100" class="trace" d="M330 80V240"/><path pathLength="100" class="trace" d="M560 130H470L360 240"/><path pathLength="100" class="trace" d="M560 430H470L360 320"/><path pathLength="100" class="trace" d="M110 440H180L300 320"/></g>
-<g><path pathLength="100" class="pulse" d="M110 120H200L300 220V245"/><path pathLength="100" class="pulse" style="animation-delay:-1.1s" d="M330 240V80"/><path pathLength="100" class="pulse" style="animation-delay:-2.3s" d="M560 130H470L360 240"/><path pathLength="100" class="pulse" style="animation-delay:-.6s" d="M560 430H470L360 320"/><path pathLength="100" class="pulse" style="animation-delay:-1.8s" d="M300 320L180 440H110"/></g>
-<g id="fx"></g>
-<g class="pin"><path d="M285 258h-10M285 280h-10M285 302h-10M375 258h10M375 280h10M375 302h10M308 235v-10M352 235v-10M308 325v10M352 325v10"/></g>
-<rect class="chip" x="285" y="235" width="90" height="90" rx="10"/><path d="M330 254l24 9v17c0 14-10 23-24 28-14-5-24-14-24-28v-17z" fill="#111a63"/><path d="M319 281l8 8 15-16" fill="none" stroke="#ffd23f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-<g class="dev" style="animation-delay:.5s"><rect x="70" y="80" width="80" height="80" rx="14"/><path class="ic" d="M88 108h32v24H88zM120 116l14-7v22l-14-7"/><circle class="led" cx="97" cy="98" r="4"/></g>
-<g class="dev" style="animation-delay:.6s"><rect x="290" y="34" width="80" height="80" rx="14"/><circle class="bulb" cx="330" cy="68" r="16"/><path class="ic" d="M322 83c-1-5-8-8-8-16a16 16 0 0 1 32 0c0 8-7 11-8 16zM324 92h12M326 99h8"/></g>
-<g class="dev" style="animation-delay:.7s"><rect x="520" y="90" width="80" height="80" rx="14"/><path class="ic" d="M542 128h36v26h-36zM549 128v-8a11 11 0 0 1 22 0v8M560 138v6"/></g>
-<g class="dev" style="animation-delay:.8s"><rect x="520" y="390" width="80" height="80" rx="14"/><circle cx="560" cy="446" r="5" fill="#fff"/><path class="wave" d="M548 434a17 17 0 0 1 24 0"/><path class="wave" d="M539 423a30 30 0 0 1 42 0"/></g>
-<g class="dev" style="animation-delay:.9s"><rect x="70" y="400" width="80" height="80" rx="14"/><path class="ic" d="M91 454a24 24 0 1 1 38 0"/><path class="ic needle" d="M110 440V424"/></g>
-</svg>
-</div>
-<div class="demo">
-<div><h2>Try to break in</h2><p>These are the detection rules from my SSH honeypot. Nothing leaves this page.</p>
-<div class="row"><button id="same">Guess root's password</button><button id="next" class="alt">Try another username</button><button id="reset" class="alt">Start over</button></div></div>
-<div class="meters">
-<div class="meter" id="m1"><div><span>Attempts in 5 minutes</span><span id="t1">0 of 10</span></div><span class="bar"><i></i></span></div>
-<div class="meter" id="m2"><div><span>Different usernames</span><span id="t2">0 of 8</span></div><span class="bar"><i></i></span></div>
-<p class="verdict" id="verdict" role="status">No alert yet. Every login is refused and recorded.</p></div>
-<ul class="log" id="log" aria-label="Login attempts"><li>Waiting for the first login attempt</li></ul>
+<div class="meter" id="m1"><div><span>Attempts in 5 minutes</span><span class="t">0 of 10</span></div><div class="cells"></div></div>
+<div class="meter" id="m2"><div><span>Different usernames</span><span class="t">0 of 8</span></div><div class="cells"></div></div>
+<ul class="log" id="log" aria-label="Login attempts"></ul></div>
 </div>
 </div>
 </header>
 <main>
-<section id="work"><div class="wrap">
+<div class="wrap"><section class="run" id="work">
 <h2 class="big">Projects</h2>
-<p class="lead">Some are university work, some I started on my own. Each one taught me something I use in the next.</p>
-
-<article class="work"><div class="art" data-anim><svg viewBox="0 0 560 310" aria-hidden="true"><rect width="560" height="310" fill="#2233b8"/><defs><clipPath id="c1"><rect x="40" y="30" width="480" height="190"/></clipPath></defs><g clip-path="url(#c1)"><g class="stream" id="names" fill="#fff"></g></g><rect x="40" y="250" width="480" height="18" rx="9" fill="#111a63"/><rect class="fill" x="40" y="250" width="480" height="18" rx="9"/></svg></div><div>
-<h3>SSH honeypot and analyzer</h3><p class="with">Python, Paramiko, pandas</p>
-<p>A fake SSH server that refuses every login and records who tried what. A second program reads the log and raises alerts for brute force, credential spraying and distributed scans.</p><!--HONEYPOT_LINK--></div></article>
-
-<article class="work"><div class="art" data-anim><svg viewBox="0 0 560 310" aria-hidden="true"><rect width="560" height="310" fill="#101b30"/><path d="M0 62h560M0 124h560M0 186h560M0 248h560M62 0v310M124 0v310M186 0v310M248 0v310M310 0v310M372 0v310M434 0v310M496 0v310" stroke="#1d2c4a" stroke-width="2"/><path d="M0 165H170M250 165H400M470 165H560" stroke="#7188b5" stroke-width="14"/><g class="gem"><path d="M480 214l15 17-15 20-15-20z" fill="#ffd23f"/></g><g class="guard"><g class="look"><path d="M0 0L125 -52A135 135 0 0 1 125 52Z" fill="#ffd23f" opacity=".32"/></g><circle r="17" fill="#6d9bff"/></g><g class="thief"><circle r="15" fill="#6ff0c2"/><path d="M-9 -2h18" stroke="#101b30" stroke-width="7" stroke-linecap="round"/></g></svg></div><div>
-<h3>Pocket Heist</h3><p class="with">Godot, GDScript, Claude Code</p>
+<p class="lead">Some are university work, some I started on my own.</p>
+<article class="work" data-anim><div class="say"><h3>SSH honeypot and analyzer</h3><p class="with">Python, Paramiko, pandas</p>
+<p>A fake SSH server that refuses every login and records who tried what. A second program reads the log and raises alerts for brute force, credential spraying and distributed scans.</p><!--HONEYPOT_LINK--></div><div class="art"><svg viewBox="0 0 560 310" aria-hidden="true"><rect width="560" height="310" fill="#0d1f1a"/><defs><clipPath id="c1"><rect x="40" y="30" width="480" height="190"/></clipPath></defs><g clip-path="url(#c1)"><g class="stream" id="names" fill="#fff"></g></g><rect x="40" y="250" width="480" height="18" rx="9" fill="#2b4039"/><rect class="fill" x="40" y="250" width="480" height="18" rx="9"/></svg></div></article>
+<article class="work" data-anim><div class="say"><h3>Pocket Heist</h3><p class="with">Godot, GDScript, Claude Code</p>
 <p>A mobile game about a raccoon robbing a museum at night, still in development. I design it and direct a team of AI agents that plan, write, test and review the code.</p>
-<p><a href="#agents">How the agents work together</a></p></div></article>
-
-<article class="work"><div class="art" data-anim><svg viewBox="0 0 560 310" aria-hidden="true"><rect width="560" height="310" fill="#eef1fc"/><g class="fit"><rect x="-200" y="155" width="960" height="600" fill="#ffd23f" opacity=".38"/><path d="M-200 155H760" stroke="#10173f" stroke-width="5"/></g><g fill="#2233b8"><circle class="pt" cx="90" cy="70" r="11"/><circle class="pt" cx="160" cy="120" r="11"/><circle class="pt" cx="70" cy="165" r="11"/><circle class="pt" cx="230" cy="55" r="11"/><circle class="pt" cx="195" cy="165" r="11"/><circle class="pt" cx="320" cy="60" r="11"/><circle class="pt" cx="135" cy="205" r="11"/></g><g fill="#c4203b"><path class="pt" d="M430 125h20v20h-20z"/><path class="pt" d="M360 185h20v20h-20z"/><path class="pt" d="M480 195h20v20h-20z"/><path class="pt" d="M295 235h20v20h-20z"/><path class="pt" d="M410 245h20v20h-20z"/><path class="pt" d="M495 90h20v20h-20z"/></g></svg></div><div>
-<h3>Machine learning labs</h3><p class="with">Python, NumPy, TensorFlow, Keras</p>
+<p><a href="#agents">How the agents work together</a></p></div><div class="art"><svg viewBox="0 0 560 310" aria-hidden="true"><rect width="560" height="310" fill="#123a30"/><path d="M0 62h560M0 124h560M0 186h560M0 248h560M62 0v310M124 0v310M186 0v310M248 0v310M310 0v310M372 0v310M434 0v310M496 0v310" stroke="#1b4b3f" stroke-width="2"/><path d="M0 165H170M250 165H400M470 165H560" stroke="#e9efe9" stroke-width="14"/><g class="gem"><path d="M480 214l15 17-15 20-15-20z" fill="#ffd23f"/></g><g class="guard"><g class="look"><path d="M0 0L125 -52A135 135 0 0 1 125 52Z" fill="#ffd23f" opacity=".32"/></g><circle r="17" fill="#ff6a13"/></g><g class="thief"><circle r="15" fill="#6ff0c2"/><path d="M-9 -2h18" stroke="#123a30" stroke-width="7" stroke-linecap="round"/></g></svg></div></article>
+<article class="work" data-anim><div class="say"><h3>Machine learning labs</h3><p class="with">Python, NumPy, TensorFlow, Keras</p>
 <p>From a perceptron and backpropagation written by hand to convolutional networks, air pollution forecasting with LSTM and GRU, and a GAN that draws cats.</p>
-<p><a href="https://github.com/IsianOoo/Zadania-AI-studia">Machine learning labs on GitHub</a></p></div></article>
-
-<article class="work"><div class="art" data-anim><svg viewBox="0 0 560 310" aria-hidden="true"><rect width="560" height="310" fill="#d9f7ec"/><g fill="#fff"><rect x="40" y="30" width="200" height="250" rx="8"/><rect x="320" y="30" width="200" height="250" rx="8"/></g><g fill="#10173f"><text x="62" y="74">EUR</text><text x="62" y="132">USD</text><text x="62" y="190">CHF</text><text x="62" y="248">GBP</text></g><g fill="#a9b2dd"><rect x="118" y="59" width="96" height="16" rx="4"/><rect x="118" y="117" width="78" height="16" rx="4"/><rect x="118" y="175" width="90" height="16" rx="4"/><rect x="118" y="233" width="84" height="16" rx="4"/></g><g fill="#2233b8"><g class="got"><text x="342" y="74">EUR</text><rect x="398" y="59" width="96" height="16" rx="4"/></g><g class="got g2"><text x="342" y="132">USD</text><rect x="398" y="117" width="78" height="16" rx="4"/></g><g class="got g3"><text x="342" y="190">CHF</text><rect x="398" y="175" width="90" height="16" rx="4"/></g><g class="got g4"><text x="342" y="248">GBP</text><rect x="398" y="233" width="84" height="16" rx="4"/></g></g><g class="carry"><path d="M100 60l0 34 9-8 6 14 8-3-6-14h12z" fill="#10173f" stroke="#fff" stroke-width="2.5"/></g></svg></div><div>
-<h3>Exchange rate robot</h3><p class="with">Wizlink Designer, RPA</p>
-<p>A university automation project: a software robot that collects exchange rates from the National Bank of Poland, so nobody has to copy them by hand.</p></div></article>
-
-<article class="work"><div class="art" data-anim><svg viewBox="0 0 560 310" aria-hidden="true"><rect width="560" height="310" fill="#ffe3e0"/><g class="ph p3"><rect x="175" y="40" width="210" height="220" rx="6" fill="#fff"/><rect x="189" y="54" width="182" height="160" fill="#6ff0c2"/><path d="M189 214l58-70 40 44 28-28 56 54z" fill="#1f8a68"/></g><g class="ph p2"><rect x="175" y="40" width="210" height="220" rx="6" fill="#fff"/><rect x="189" y="54" width="182" height="160" fill="#2233b8"/><circle cx="330" cy="92" r="17" fill="#fff"/><path d="M189 214v-40h30v-34h34v50h30v-66h36v56h52v34z" fill="#111a63"/></g><g class="ph"><rect x="175" y="40" width="210" height="220" rx="6" fill="#fff"/><rect x="189" y="54" width="182" height="160" fill="#ff8f6b"/><circle cx="280" cy="160" r="36" fill="#ffd23f"/><rect x="189" y="164" width="182" height="50" fill="#c4203b"/></g></svg></div><div>
-<h3>forumPhoto</h3><p class="with">React, Express, MongoDB</p>
+<p><a href="https://github.com/IsianOoo/Zadania-AI-studia">Machine learning labs on GitHub</a></p></div><div class="art"><svg viewBox="0 0 560 310" aria-hidden="true"><rect width="560" height="310" fill="#e9efe9"/><g class="fit"><rect x="-200" y="155" width="960" height="600" fill="#ffd23f" opacity=".38"/><path d="M-200 155H760" stroke="#0d1f1a" stroke-width="5"/></g><g fill="#17493c"><circle class="pt" cx="90" cy="70" r="11"/><circle class="pt" cx="160" cy="120" r="11"/><circle class="pt" cx="70" cy="165" r="11"/><circle class="pt" cx="230" cy="55" r="11"/><circle class="pt" cx="195" cy="165" r="11"/><circle class="pt" cx="320" cy="60" r="11"/><circle class="pt" cx="135" cy="205" r="11"/></g><g fill="#ff6a13"><path class="pt" d="M430 125h20v20h-20z"/><path class="pt" d="M360 185h20v20h-20z"/><path class="pt" d="M480 195h20v20h-20z"/><path class="pt" d="M295 235h20v20h-20z"/><path class="pt" d="M410 245h20v20h-20z"/><path class="pt" d="M495 90h20v20h-20z"/></g></svg></div></article>
+<article class="work" data-anim><div class="say"><h3>Exchange rate robot</h3><p class="with">Wizlink Designer, RPA</p>
+<p>A university automation project: a software robot that collects exchange rates from the National Bank of Poland, so nobody has to copy them by hand.</p></div><div class="art"><svg viewBox="0 0 560 310" aria-hidden="true"><rect width="560" height="310" fill="#ff6a13"/><g fill="#fff"><rect x="40" y="30" width="200" height="250" rx="8"/><rect x="320" y="30" width="200" height="250" rx="8"/></g><g fill="#0d1f1a"><text x="62" y="74">EUR</text><text x="62" y="132">USD</text><text x="62" y="190">CHF</text><text x="62" y="248">GBP</text></g><g fill="#b9c7c0"><rect x="118" y="59" width="96" height="16" rx="4"/><rect x="118" y="117" width="78" height="16" rx="4"/><rect x="118" y="175" width="90" height="16" rx="4"/><rect x="118" y="233" width="84" height="16" rx="4"/></g><g fill="#17493c"><g class="got"><text x="342" y="74">EUR</text><rect x="398" y="59" width="96" height="16" rx="4"/></g><g class="got g2"><text x="342" y="132">USD</text><rect x="398" y="117" width="78" height="16" rx="4"/></g><g class="got g3"><text x="342" y="190">CHF</text><rect x="398" y="175" width="90" height="16" rx="4"/></g><g class="got g4"><text x="342" y="248">GBP</text><rect x="398" y="233" width="84" height="16" rx="4"/></g></g><g class="carry"><path d="M100 60l0 34 9-8 6 14 8-3-6-14h12z" fill="#0d1f1a" stroke="#fff" stroke-width="2.5"/></g></svg></div></article>
+<article class="work" data-anim><div class="say"><h3>forumPhoto</h3><p class="with">React, Express, MongoDB</p>
 <p>A community for photographers with galleries, competitions and courses, built by two people.</p>
-<p><a href="https://github.com/IsianOoo/forumPhoto">forumPhoto on GitHub</a></p></div></article>
-</div></section>
-
-<div class="agents" id="agents" data-anim><div class="wrap">
+<p><a href="https://github.com/IsianOoo/forumPhoto">forumPhoto on GitHub</a></p></div><div class="art"><svg viewBox="0 0 560 310" aria-hidden="true"><rect width="560" height="310" fill="#ffd23f"/><g class="ph p3"><rect x="175" y="40" width="210" height="220" rx="6" fill="#fff"/><rect x="189" y="54" width="182" height="160" fill="#6ff0c2"/><path d="M189 214l58-70 40 44 28-28 56 54z" fill="#1f8a68"/></g><g class="ph p2"><rect x="175" y="40" width="210" height="220" rx="6" fill="#fff"/><rect x="189" y="54" width="182" height="160" fill="#17493c"/><circle cx="330" cy="92" r="17" fill="#fff"/><path d="M189 214v-40h30v-34h34v50h30v-66h36v56h52v34z" fill="#0d1f1a"/></g><g class="ph"><rect x="175" y="40" width="210" height="220" rx="6" fill="#fff"/><rect x="189" y="54" width="182" height="160" fill="#ff6a13"/><circle cx="280" cy="160" r="36" fill="#ffd23f"/><rect x="189" y="164" width="182" height="50" fill="#7c2100"/></g></svg></div></article>
+</section></div>
+<section class="agents" id="agents" data-anim><div class="wrap">
 <h2 class="big">How I get AI agents to do reliable work</h2>
 <p class="lead">One agent writing code on its own makes mistakes nobody catches. In Pocket Heist the work passes through separate roles, and a change counts as done only when an automatic check with more than 1,200 tests passes.</p>
-<ol class="line">
-<li style="--n:0"><span class="node"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20L20 4M4 20h16V4M15 20v-3M11 20v-2"/></svg></span><b>Architect</b><span>Plans the change. I approve it before any code is written.</span></li>
-<li style="--n:1"><span class="node"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6L4.500 19a1.500 1.500 0 0 0 1.500 2h12a1.500 1.500 0 0 0 1.500-2L14 9V3M7.500 15h9"/></svg></span><b>Tester</b><span>Writes the tests first.</span></li>
-<li style="--n:2"><span class="node"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></span><b>Programmer</b><span>Writes the code that makes them pass.</span></li>
-<li style="--n:3"><span class="node"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg></span><b>Reviewer</b><span>Reads the code for bugs and bad habits.</span></li>
-<li style="--n:4"><span class="node"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.500 7.500-8 9-4.500-1.500-8-4-8-9V6z"/></svg></span><b>Security</b><span>Looks for holes and leaked secrets.</span></li>
-<li style="--n:5"><span class="node"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.500l5.500 5.500L20 7"/></svg></span><b>Verifier</b><span>Checks the result against the plan.</span></li>
-</ol>
-</div></div>
-
-<section id="skills"><div class="wrap">
-<h2 class="big">What I bring</h2>
+<ol class="strip">
+<li style="--n:0"><span class="mod" aria-hidden="true"><i></i><i></i><i></i></span><b>Architect</b><span>Plans the change. I approve it before any code is written.</span></li>
+<li style="--n:1"><span class="mod" aria-hidden="true"><i></i><i></i><i></i></span><b>Tester</b><span>Writes the tests first.</span></li>
+<li style="--n:2"><span class="mod" aria-hidden="true"><i></i><i></i><i></i></span><b>Programmer</b><span>Writes the code that makes them pass.</span></li>
+<li style="--n:3"><span class="mod" aria-hidden="true"><i></i><i></i><i></i></span><b>Reviewer</b><span>Reads the code for bugs and bad habits.</span></li>
+<li style="--n:4"><span class="mod" aria-hidden="true"><i></i><i></i><i></i></span><b>Security</b><span>Looks for holes and leaked secrets.</span></li>
+<li style="--n:5"><span class="mod" aria-hidden="true"><i></i><i></i><i></i></span><b>Verifier</b><span>Checks the result against the plan.</span></li>
+</ol></div></section>
+<section class="skills" id="skills"><div class="wrap"><h2 class="big">What I bring</h2>
 <div class="cols">
 <div><h3>From work</h3><ul><li>Testing electronic products and writing reports</li><li>Programming LED drivers</li><li>Electrical schematics</li><li>Technical advice for customers</li></ul></div>
 <div><h3>From projects</h3><ul><li>JavaScript, TypeScript, React, Node.js</li><li>Machine learning with Keras</li><li>Directing AI coding agents</li><li>Git and Linux</li></ul></div>
 <div><h3>Learning now</h3><ul><li>Python for blue team work</li><li>ESP32 firmware</li><li>Networking, through CCNP Enterprise coursework</li><li>Master's degree in enterprise cybersecurity, WSEI Kraków</li></ul></div>
 </div></div></section>
 </main>
-<footer><div class="wrap"><h2>Get in touch</h2><p>You'll find me on GitHub as <a href="https://github.com/IsianOoo">IsianOoo</a>. I'm based near Kraków, Poland.</p></div></footer>
+<footer><div class="wrap"><h2 class="big">Get in touch</h2><p>You'll find me on GitHub as <a href="https://github.com/IsianOoo">IsianOoo</a>. I'm based near Kraków, Poland.</p></div></footer>
 <script>
-const NS="http://www.w3.org/2000/svg",el=id=>document.getElementById(id);
+const NS="http://www.w3.org/2000/svg",el=id=>document.getElementById(id),root=document.documentElement;
+const mk=(t,a,p)=>{const n=document.createElementNS(NS,t);for(const k in a)n.setAttribute(k,a[k]);p&&p.append(n);return n};
+// Each letter is a set of strokes. The LED modules are laid along the same strokes, as in a real channel letter.
+const L={K:[118,"M0 0V200","M116 0L14 112","M62 96L120 200"],R:[116,"M0 200V0H58C130 0 130 104 58 104H0","M78 134L118 200"],Y:[124,"M0 0L62 104L124 0","M62 104V200"],S:[112,"M108 44C98 -14 12 -14 8 46C4 104 112 92 108 152C104 216 8 214 0 154"],T:[126,"M0 0H126","M63 0V200"],I:[0,"M0 0V200"],A:[132,"M0 200L66 0L132 200","M46 138H86"],N:[116,"M0 200V0L116 200V0"]};
+const sign=el("sign"),phone=matchMedia("(max-width:640px)");
+function build(){
+  sign.textContent="";
+  const f=mk("filter",{id:"blur",filterUnits:"userSpaceOnUse",x:-300,y:-300,width:2200,height:1400},mk("defs",{},sign));mk("feGaussianBlur",{stdDeviation:30},f);
+  const rows=phone.matches?["KRYS","TIAN"]:["KRYSTIAN"];let W=0,k=0,l=0,endX=0;const made=[];
+  rows.forEach((row,r)=>{let x=34;for(const c of row){const [w,...d]=L[c];made.push([c,x,34+r*300,w,d,l++]);x+=w+(phone.matches?96:88)}W=Math.max(W,x-54);endX=x-88});
+  const H=rows.length*300-20;sign.setAttribute("viewBox",`0 0 ${W} ${H}`);
+  const last=made[made.length-1],ax=last[1]+last[3]-116;
+  mk("path",{class:"feed",d:`M${ax} ${last[2]+190}V${H-14}Q${ax} ${H+14} ${ax+(W*.86>ax?28:-28)} ${H+14}H${W*.86}V${H+90}`},sign);
+  const layer=(cls,to)=>made.forEach(([c,x,y,w,d,n])=>mk("path",{class:cls,d:d.join(""),transform:`translate(${x+(cls=="side"?9:0)} ${y+(cls=="side"?11:0)})`},to));
+  layer("halo",mk("g",{class:"glow"},sign));layer("side",sign);
+  made.forEach(([c,x,y,w,d,n])=>{const g=mk("g",{class:"letter",transform:`translate(${x} ${y})`,style:"--l:"+n},sign);
+    const D=d.join("");mk("path",{class:"back",d:D,"stroke-linecap":"square"},g);mk("path",{class:"inside",d:D,"stroke-linecap":"square"},g);mk("path",{class:"wire",d:D},g);
+    d.forEach(s=>{const p=mk("path",{d:s},g),len=p.getTotalLength(),m=Math.max(2,Math.round(len/50));for(let i=0;i<m;i++){const t=len*(i+.5)/m,a=p.getPointAtLength(Math.max(0,t-2)),b=p.getPointAtLength(Math.min(len,t+2)),q=p.getPointAtLength(t);
+      const mg=mk("g",{class:"mod",style:"--k:"+k++,transform:`translate(${q.x} ${q.y}) rotate(${Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI})`},g);mk("rect",{x:-17,y:-8,width:34,height:16},mg);[-10,0,10].forEach(o=>mk("circle",{cx:o,cy:0,r:4},mg))}});
+    const cv=mk("g",{},g);mk("path",{class:"face",d:D,"stroke-linecap":"square"},cv)});
+}
+build();phone.addEventListener("change",build);
+// white light from 2700 K to 6500 K
+const warm=[255,206,138],mid=[255,240,220],cold=[214,232,255];
+function lamp(){const K=+el("k").value,B=+el("b").value,t=(K-2700)/3800,[p,q,u]=t<.5?[warm,mid,t*2]:[mid,cold,t*2-1];
+  root.style.setProperty("--lamp",`rgb(${p.map((v,i)=>Math.round(v+(q[i]-v)*u))})`);root.style.setProperty("--on",B/100);el("ok").textContent=K+" K";el("ob").textContent=B+"%"}
+el("k").oninput=el("b").oninput=lamp;lamp();
+el("covers").onclick=e=>{const on=sign.classList.toggle("open");e.target.setAttribute("aria-pressed",on);e.target.textContent=on?"Put the covers back":"Take the covers off"};
+// honeypot illustration, drawn twice so the loop has no seam
 const names=["admin","test","oracle","pi","ubnt","guest","postgres","git","support","ftp"];
-const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
-// honeypot illustration: ten rows, drawn twice so the loop has no seam
-[...names.slice(0,10),...names.slice(0,10)].forEach((n,k)=>{const y=54+k*32,a=document.createElementNS(NS,"text"),b=document.createElementNS(NS,"text");a.textContent=n;a.setAttribute("x",40);b.textContent="refused";b.setAttribute("x",520);b.setAttribute("text-anchor","end");b.setAttribute("fill","#ffb3b3");a.setAttribute("y",y);b.setAttribute("y",y);el("names").append(a,b)});
-// animations run only while they are on screen
-const seen=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle("away",!e.isIntersecting)));
+[...names,...names].forEach((n,i)=>{mk("text",{x:40,y:54+i*32},el("names")).textContent=n;mk("text",{x:520,y:54+i*32,"text-anchor":"end",fill:"#ff9a5e"},el("names")).textContent="refused"});
+const seen=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle("away",!e.isIntersecting)),{rootMargin:"-12% 0px"});
 document.querySelectorAll("[data-anim]").forEach(n=>seen.observe(n));
 el("pause").onclick=e=>{const on=document.body.classList.toggle("still");e.target.setAttribute("aria-pressed",on);e.target.textContent=on?"Play animations":"Pause animations"};
-// attack demo
-const routes=["M-10 280H216","M-10 200H150L232 236","M-10 360H150L232 324","M670 280H444","M670 210H520L428 236","M670 350H520L428 324"];
-const ends=[[216,280],[232,236],[232,324],[444,280],[428,236],[428,324]];
-let hits=[],i=0,r=0;
-function strike(){
-  if(still||document.body.classList.contains("still"))return;
-  const k=r++%routes.length,p=document.createElementNS(NS,"path");p.setAttribute("d",routes[k]);p.setAttribute("pathLength",100);p.setAttribute("class","attack");el("fx").append(p);
-  p.onanimationend=()=>{p.remove();const s=document.createElementNS(NS,"path"),[x,y]=ends[k];s.setAttribute("d",[0,60,120,180,240,300].map(a=>{const c=Math.cos(a*Math.PI/180),d=Math.sin(a*Math.PI/180);return`M${x+c*8} ${y+d*8}L${x+c*40} ${y+d*40}`}).join(""));s.setAttribute("class","spark");s.onanimationend=()=>s.remove();el("fx").append(s)};
-}
+// detection rules, same thresholds as analyzer.py
+let hits=[],i=0;
+function meter(id,n,max){const m=el(id);m.querySelector(".t").textContent=n+" of "+max;m.classList.toggle("hit",n>=max);const c=m.querySelector(".cells");c.textContent="";for(let j=0;j<max;j++){const s=document.createElement("i");if(j<n)s.className="x";c.append(s)}}
 function show(){
-  const now=Date.now(),recent=hits.filter(h=>now-h.t<=300000).length,users=new Set(hits.map(h=>h.u)).size;
-  const set=(m,t,n,max)=>{el(t).textContent=n+" of "+max;el(m).querySelector("i").style.width=Math.min(100,n/max*100)+"%";el(m).classList.toggle("hit",n>=max)};
-  set("m1","t1",recent,10);set("m2","t2",users,8);
-  const a=[];if(recent>=10)a.push("Brute force: "+recent+" attempts from one address in 5 minutes.");if(users>=8)a.push("Credential spraying: "+users+" usernames tried from one address.");
-  el("verdict").textContent=a.length?a.join(" "):"No alert yet. Every login is refused and recorded.";
-  el("net").classList.toggle("alarm",a.length>0);
+  const now=Date.now(),recent=hits.filter(h=>now-h.t<=300000).length,users=new Set(hits.map(h=>h.u)).size,a=[];
+  meter("m1",recent,10);meter("m2",users,8);
+  if(recent>=10)a.push("Brute force: "+recent+" attempts from one address in 5 minutes.");if(users>=8)a.push("Credential spraying: "+users+" usernames from one address.");
+  el("verdict").textContent=a.length?a.join(" ")+" You're caught, and the light is still on.":hits.length?"Refused. The light stays on.":"No alert yet.";
   const log=el("log");log.textContent="";
-  if(!hits.length){const li=document.createElement("li");li.textContent="Waiting for the first login attempt";log.append(li)}
-  hits.slice(-5).reverse().forEach(h=>{const li=document.createElement("li"),x=document.createElement("span"),y=document.createElement("span");x.textContent=new Date(h.t).toLocaleTimeString("en-GB")+"  "+h.u;y.textContent="refused";li.append(x,y);log.append(li)});
+  hits.slice(-4).reverse().forEach(h=>{const li=document.createElement("li"),x=document.createElement("span"),y=document.createElement("span");x.textContent=new Date(h.t).toLocaleTimeString("en-GB")+"  "+h.u;y.textContent="refused";li.append(x,y);log.append(li)});
 }
-function add(u){hits.push({u,t:Date.now()});strike();show()}
-el("same").onclick=()=>add("root");
-el("next").onclick=()=>add(names[i++%names.length]);
-el("reset").onclick=()=>{hits=[];i=0;show()};
+let dipT;function add(u){hits.push({u,t:Date.now()});show();if(!sign.classList.contains("dip")){sign.classList.add("dip");clearTimeout(dipT);dipT=setTimeout(()=>sign.classList.remove("dip"),550)}}
+el("same").onclick=()=>add("root");el("next").onclick=()=>add(names[i++%names.length]);el("reset").onclick=()=>{hits=[];i=0;show()};show();
 </script>
 </body>
 </html>
